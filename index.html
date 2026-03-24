@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+     <title>Scale</title>
+
+     <div id="gameWrapper">
+          <canvas id="c"></canvas>
+     </div>
+
+
+     <div id="fps-display">FPS: <span id="fps-value">0</span></div>
+     <link rel="stylesheet" type="text/css" href="body.css">
+
+  
+
+
+     <!-- Firebase App (core SDK) -->
+     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+     <!-- If you need Firestore -->
+     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+     <!-- If you need Auth, Realtime DB, etc., add them here -->
+     <!-- <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script> -->
+     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+     <script src="constants.js"></script>
+     <script src="Engines/UtilEngine/util.js"></script>
+     <script src="Engines/UtilEngine/eventEngine.js"></script>
+     <script src="Engines/UtilEngine/gameEngine.js"></script>
+     <script src="Engines/UtilEngine/inputEngine.js"></script>
+
+     <script src="Engines/MathEngine/Trig.js"></script>
+     <script src="Engines/MathEngine/Vector.js"></script>
+
+     <script src="Engines/RenderEngine/color.js"></script>
+     <script src="Engines/RenderEngine/render.js"></script>
+
+     <script src="Engines/RenderEngine/GTEngine/edge.js"></script>
+     <script src="Engines/RenderEngine/GTEngine/node.js"></script>
+     <script src="Engines/RenderEngine/GTEngine/puppet.js"></script>
+     <script src="Engines/RenderEngine/GTEngine/alphaNumeric.js"></script>
+     <script src="Engines/RenderEngine/GTEngine/helper.js"></script>
+
+     <script src="Engines/RenderEngine/GTEngine/Puppets/cloud.js"></script>
+     <script src="Engines/RenderEngine/GTEngine/Puppets/tree.js"></script>
+     <script src="Engines/RenderEngine/GTEngine/Puppets/sun.js"></script>
+
+     <script src="Engines/RenderEngine/GTEngine/Puppets/ravenReborn.js"></script>
+
+     <script src="Engines/RenderEngine/GTEngine/Puppets/flower.js"></script>
+     <script src="Engines/RenderEngine/GTEngine/Puppets/ladder.js"></script>
+     <script src="Engines/RenderEngine/GTEngine/Puppets/star.js"></script>
+     <script src="Engines/RenderEngine/GTEngine/Puppets/mountain.js"></script>
+     <script src="Engines/RenderEngine/GTEngine/Puppets/climber.js"></script>
+
+     <script src="gameLevel.js"></script>
+     <script src="gameManager1.js"></script>
+     <script src="gameManager2.js"></script>
+     <script src="gameManager4.js"></script>
+
+     <script src="mainMenu.js" ></script>
+
+
+</head>
+
+<body>
+     <script>
+
+          let canvas = document.getElementById("c");
+          let ctx = canvas.getContext("2d");
+          let CANVAS_WIDTH = 1024
+          let CANVAS_HEIGHT = 742
+          canvas.width = CANVAS_WIDTH;
+          canvas.height = CANVAS_HEIGHT;
+
+          let menu = new MainMenu()
+          let ge = new GameEngine(menu, ctx)
+          menu.engine = ge;
+          //setInterval(()=>ge.init(), 1000)
+          ge.init()
+
+     </script>
+
+</body>
+
+</html>
